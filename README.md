@@ -1,10 +1,19 @@
 # OpenAI Agents SDK + CapSolver Agent examples
 
+
+> [!IMPORTANT]
+> **Legacy integration examples.** This repository uses the retired `capsolver-agent` / `capsolver-core` packages. The examples below are historical references, not the current installation path.
+>
+> For new integrations, use the standalone [CapSolver MCP server](https://github.com/capsolver-ai/capsolver-mcp) and the current [Getting Started](https://docs.capsolver.com/en/guide/mcp/getting-started/), [Tools & Coverage](https://docs.capsolver.com/en/guide/mcp/tools-and-coverage/), and [Troubleshooting](https://docs.capsolver.com/en/guide/mcp/troubleshooting/) guides.
+>
+> `capsolver-mcp` is not a drop-in replacement for the Python imports shown below. These framework examples still need migration and validation before use with the new MCP server.
+
+
 [![Demo repository](https://img.shields.io/badge/type-runnable%20demo-0A7BBB)](#repository-scope)
 [![CI](https://github.com/capsolver-ai/openai-agent-capsolver/actions/workflows/ci.yml/badge.svg)](https://github.com/capsolver-ai/openai-agent-capsolver/actions/workflows/ci.yml)
 [![License: ISC](https://img.shields.io/badge/license-ISC-green.svg)](LICENSE)
 
-Runnable OpenAI Agents SDK examples using the official [`capsolver-agent`](https://github.com/capsolver-ai/capsolver-agent) executor.
+Runnable OpenAI Agents SDK examples using the official `capsolver-agent` (retired) executor.
 
 > Examples only: this repository does not publish an additional Python library.
 
@@ -52,8 +61,7 @@ tests/test_demo.py        Offline validation
 
 ## Documentation
 
-- [CapSolver Agent tools](https://docs.capsolver.com/en/guide/ai/agent-tools/)
-- [CapSolver for AI agents](https://docs.capsolver.com/en/guide/ai/capsolver-for-ai-agents/)
+- [Current MCP documentation](https://docs.capsolver.com/en/guide/mcp/overview/)
 - [OpenAI Agents SDK tools](https://openai.github.io/openai-agents-python/tools/)
 - [Running OpenAI agents](https://openai.github.io/openai-agents-python/running_agents/)
 
