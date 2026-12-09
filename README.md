@@ -1,70 +1,66 @@
-# OpenAI Agents SDK with CapSolver MCP
+# OpenAI Agents SDK + CapSolver MCP examples
 
-Connect an OpenAI agent to CapSolver through the Model Context Protocol (MCP). The example exposes one action per run: check your balance or read a bundled inventory label. The runner stops after the first tool returns.
+[![Demo repository](https://img.shields.io/badge/type-runnable%20demo-0A7BBB)](#repository-scope)
+[![CI](https://github.com/capsolver-ai/openai-agent-capsolver/actions/workflows/ci.yml/badge.svg)](https://github.com/capsolver-ai/openai-agent-capsolver/actions/workflows/ci.yml)
+[![License: ISC](https://img.shields.io/badge/license-ISC-green.svg)](LICENSE)
 
-| Run mode | What it does | Service usage |
-| --- | --- | --- |
-| Default | Read the CapSolver account balance through the agent. | Live model call, no recognition task. |
-| `--read-label` | Recognize one bundled inventory label. | Live model and image recognition. |
+Run an OpenAI agent that checks the CapSolver balance or reads a bundled inventory label through MCP.
 
-Model calls and image recognition may incur charges. [View the runnable example](examples/quickstart.py).
+> Examples only: this repository does not publish an additional Python library.
+
+## Repository scope
+
+The demo uses OpenAI Agents SDK function tools. Each run exposes one action and connects to CapSolver over standard input and output (stdio) using `MCPServerStdio`.
 
 ## Quick start
 
-The example starts the MCP server as a local process and communicates over standard input and output (stdio). No MCP server URL is required.
-
-Use Python 3.11 or later in the Python 3 series. Run the commands below in a macOS or Linux shell.
+Use Python 3.11 or later and a CapSolver API key. The agent also needs an OpenAI key and a model that supports tool calls. Run these commands in a macOS or Linux shell.
 
 ```bash
 git clone https://github.com/capsolver-ai/openai-agent-capsolver.git
 cd openai-agent-capsolver
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Set `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the current shell. Choose an OpenAI model that supports tool calls. [`.env.example`](.env.example) lists the variable names. The script reads exported shell variables and does not load this file automatically. Keep real keys out of Git.
+Export `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the same shell. See [`.env.example`](.env.example) for the variable names.
 
-### Check the account balance
+Run `python examples/quickstart.py` to check the balance. Add `--read-label` to recognize a label. Both modes call the model. Label recognition may also incur a CapSolver charge.
 
-```bash
-.venv/bin/python examples/quickstart.py
+## Key integration code
+
+```python
+@function_tool(failure_error_function=None)
+async def get_capsolver_balance() -> str:
+    """Read the CapSolver account balance."""
+    return str(await account_balance(client))
 ```
 
-The agent calls the balance tool and prints `CapSolver balance:` followed by the amount. This verifies the model and MCP connection together.
+See [`examples/quickstart.py`](examples/quickstart.py) for the complete example.
 
-### Read an inventory label
-
-```bash
-.venv/bin/python examples/quickstart.py --read-label
-```
-
-The SDK starts the MCP server with `MCPServerStdio`. The agent must call the selected function tool. For recognition, the example checks the text returned by the provider against the source filename.
-
-For example, a matching result for `Pencil.png` produces:
+## Project layout
 
 ```text
-State: ready execution_mode: provider Text: pencil
+examples/quickstart.py   OpenAI agent, runner, and function tools
+examples/label_flow.py   MCP setup and result handling
+requirements.txt         OpenAI Agents SDK and MCP dependencies
+tests/test_demo.py        Offline validation
+.github/workflows/ci.yml  Demo checks
 ```
 
-The selected image can change between runs.
+## Documentation
 
-## Troubleshooting
+- [Current MCP documentation](https://docs.capsolver.com/en/guide/mcp/overview/)
+- [OpenAI Agents SDK tools](https://openai.github.io/openai-agents-python/tools/)
+- [Running OpenAI agents](https://openai.github.io/openai-agents-python/running_agents/)
 
-| Symptom | What to check |
-| --- | --- |
-| `Missing configuration` | Export the named variable in the same shell as the run command. |
-| The model request fails | Check access to the model named in `OPENAI_MODEL` and confirm that it supports tool calls. |
-| Waiting for recognition fails after a task ID is returned | Keep the task ID and check the existing task before running again. A new run can submit another billable task. |
+## Responsible use
 
-## Tests and source
+Use the example only for lawful, user-authorized workflows that respect target-site terms. Never commit API keys or private target data.
 
-Run the local checks from the repository root. They do not submit paid recognition tasks.
+## Contributing, support, and license
 
-```bash
-.venv/bin/python -m unittest discover -s tests -v
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), and [SECURITY.md](SECURITY.md). Licensed under the [ISC License](LICENSE).
 
-- [Example files](examples/README.md) and [sample images](examples/samples/)
-- [MCP connection and result handling](examples/label_flow.py)
-- [CapSolver MCP setup guide](https://docs.capsolver.com/en/guide/mcp/getting-started/)
-- [Support](SUPPORT.md) and [contributing](CONTRIBUTING.md)
+OpenAI and the OpenAI Agents SDK are third-party to this repository. This project is maintained by CapSolver and is not affiliated with or endorsed by OpenAI.
