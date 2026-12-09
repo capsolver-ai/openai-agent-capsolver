@@ -1,9 +1,16 @@
 {
   "name": "openai-agent-capsolver",
   "owner": "capsolver-ai",
-  "description": "Runnable OpenAI Agents SDK examples using the CapSolver Agent library.",
-  "homepage": "https://docs.capsolver.com/en/guide/ai/agent-tools/",
-  "topics": ["capsolver", "openai-agents", "openai", "ai-agents", "agent-tools", "captcha", "examples", "python", "llm", "function-calling"],
-  "visibility": "private",
+  "description": "Use OpenAI Agents SDK with CapSolver MCP for account balance checks and inventory label recognition.",
+  "homepage": "https://docs.capsolver.com/en/guide/mcp/overview/",
+  "topics": [
+    "capsolver",
+    "openai-agents",
+    "mcp",
+    "ocr",
+    "python",
+    "examples"
+  ],
+  "visibility": "public",
   "status": "demo"
 }

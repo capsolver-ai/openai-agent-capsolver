@@ -1,5 +1,6 @@
-# Examples
+# Example files
 
-`quickstart.py` uses the OpenAI Agents SDK `@function_tool` decorator. Each function delegates directly to the shared CapSolver Agent executor.
+Run [quickstart.py](quickstart.py) from the repository root using the [Quick start](../README.md#quick-start) instructions.
 
-There is no separate `openai-agent-capsolver` distribution.
+- [label_flow.py](label_flow.py) configures the MCP server and checks provider results.
+- [samples/](samples/) contains the printed inventory labels.
